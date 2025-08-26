@@ -30,10 +30,13 @@ for src in files:
 
     # unlink old files
     if os.path.exists(dst) or os.path.islink(dst):
-        if os.path.isdir(dst):
+        if os.path.islink:
+            os.unlink(dst)
+        elif os.path.isdir(dst):
             shutil.rmtree(dst)
         else:
-            os.unlink(dst)
+            print(f"Don't know how to handle: {dst}")
+            continue
 
     print('Symlinking "%s" to "%s"' % (dst,src))
     os.symlink(src,dst)

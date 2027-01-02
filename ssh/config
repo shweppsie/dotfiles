@@ -2,7 +2,8 @@
 # option, so the includes come first and can override what is below.
 #
 # config.local  unmanaged, this machine only, never in the repo
-# config.auto   managed, linked by link.py for this platform
+# config.auto   managed, linked by link.py for this platform (empty
+#               where the platform has nothing of its own)
 Include config.local
 Include config.auto
 

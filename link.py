@@ -14,9 +14,12 @@ files = [
     ("ssh/config", "~/.ssh/config"),
 ]
 
-# files that only apply to one platform
-if sys.platform == "darwin":
-    files.append(("ssh/config.auto.darwin", "~/.ssh/config.auto"))
+# ~/.ssh/config.auto always exists: it is the file for this platform,
+# or an empty one where the platform has nothing of its own
+auto = "ssh/config.auto.%s" % sys.platform
+if not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), auto)):
+    auto = "ssh/config.auto.empty"
+files.append((auto, "~/.ssh/config.auto"))
 
 for src in files:
     if isinstance(src, tuple):

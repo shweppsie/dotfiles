@@ -14,6 +14,10 @@ files = [
     ("ssh/config", "~/.ssh/config"),
 ]
 
+# files that only apply to one platform
+if sys.platform == "darwin":
+    files.append(("ssh/config.auto.darwin", "~/.ssh/config.auto"))
+
 for src in files:
     if isinstance(src, tuple):
         src, dst = src

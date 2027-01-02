@@ -1,5 +1,10 @@
-Host *
-	IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+# Shared by every machine. ssh uses the first value it finds for an
+# option, so the includes come first and can override what is below.
+#
+# config.local  unmanaged, this machine only, never in the repo
+# config.auto   managed, linked by link.py for this platform
+Include config.local
+Include config.auto
 
 Host zoidberg
 	Hostname zoidberg.shweppsie.com

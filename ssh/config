@@ -1,0 +1,20 @@
+Host *
+	IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+
+Host zoidberg
+	Hostname zoidberg.shweppsie.com
+	Port 2222
+	ForwardAgent yes
+
+Host sal
+	Hostname sal.shweppsie.com
+	ForwardAgent yes
+
+Host zapp
+	Hostname zapp.shweppsie.com
+	ForwardAgent yes
+
+Host morbo
+	Hostname morbo.shweppsie.com
+	User root
+	ForwardAgent yes

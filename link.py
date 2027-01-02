@@ -8,10 +8,15 @@ files = [
     "git/gitconfig",
     "bash/bashrc",
     "bash/bin",
+    # a (source, destination) pair links somewhere other than ~/.<name>
+    ("ssh/config", "~/.ssh/config"),
 ]
 
 for src in files:
-    dst = "~/.%s" % os.path.basename(src)
+    if isinstance(src, tuple):
+        src, dst = src
+    else:
+        dst = "~/.%s" % os.path.basename(src)
 
     # get current dir
     workingdir = os.path.abspath(os.path.dirname(sys.argv[0]))
@@ -26,7 +31,7 @@ for src in files:
     src = os.path.relpath(src,dst_dir)
 
     if not os.path.exists(dst_dir):
-        os.makedirs(dst_dir)
+        os.makedirs(dst_dir, mode=0o700)
 
     # unlink old files
     if os.path.exists(dst) or os.path.islink(dst):

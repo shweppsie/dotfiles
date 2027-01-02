@@ -1,0 +1,7 @@
+Vim plugins, loaded by vim's built-in package support (:help packages).
+Each plugin is a plain copy of upstream at a fixed version:
+
+vim-airline  v0.12  1586662296c9dc946083e17cb6a4ef0b3e7c0d68
+             https://github.com/vim-airline/vim-airline
+             (autoload, doc, plugin, LICENSE, README.md, CHANGELOG.md only)
+puppet       unknown version, carried over from vim/bundle

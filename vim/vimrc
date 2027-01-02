@@ -12,8 +12,8 @@ filetype on
 filetype plugin on
 filetype plugin indent on
 
-" load pathogen for plugins
-execute pathogen#infect()
+" plugins live in ~/.vim/pack/nathan/start and are loaded by vim's
+" built-in package support (:help packages)
 
 " show the command being entered
 set showcmd

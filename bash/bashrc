@@ -157,6 +157,12 @@ fi
 # set default umask
 umask 022
 
+# powerline-style prompt. pureline needs bash 4+ and a terminal that can
+# draw the glyphs; anywhere else the plain prompt set above is kept
+if [ "$TERM" != "linux" ] && [ "${BASH_VERSINFO[0]:-0}" -ge 4 ] && [ -f "$HOME/.pureline/pureline" ]; then
+	source "$HOME/.pureline/pureline" "$HOME/.pureline.conf"
+fi
+
 # load local bashrc overrides if it exists
 if [ -f "$HOME/.bashrc.local" ]; then
 	echo -n "Loading local bashrc..."

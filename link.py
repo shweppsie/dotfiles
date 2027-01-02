@@ -8,6 +8,8 @@ files = [
     "git/gitconfig",
     "bash/bashrc",
     "bash/bin",
+    "bash/pureline",
+    "bash/pureline.conf",
     # a (source, destination) pair links somewhere other than ~/.<name>
     ("ssh/config", "~/.ssh/config"),
 ]
